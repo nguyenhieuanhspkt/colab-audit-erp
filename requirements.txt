@@ -1,0 +1,7 @@
+streamlit
+pandas
+sentence-transformers
+openpyxl
+torch
+requests
+tqdm

@@ -1,0 +1,14 @@
+# Python rác
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Google Drive rác
+.tmp.drivedownload
+/Icon?
+
+# Dữ liệu nặng (Nếu Hiếu không muốn đưa file Excel 20k dòng lên công khai)
+*.xlsx
+*.csv
