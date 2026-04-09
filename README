@@ -1,0 +1,19 @@
+<!-- https://github.com/nguyenhieuanhspkt/colab-audit-erp -->
+Project này là một hệ thống thông minh để quản lý và thẩm định vật tư, được thiết kế theo kiến trúc nhiều tầng nhằm đảm bảo tính chính xác, khả năng mở rộng và dễ bảo trì. Hệ thống bắt đầu bằng bước Data Profiling, nơi tất cả dữ liệu thô được phân tích để thống kê các pattern phổ biến, phát hiện các giá trị đặc trưng và các trường dữ liệu quan trọng, từ đó hiểu rõ cấu trúc và chất lượng dữ liệu trước khi xử lý. Tiếp theo là Entity Discovery, sử dụng AI hỗ trợ để gom nhóm các dòng vật tư tương tự, phát hiện các loại vật tư thực tế trong dữ liệu và gợi ý entity mới mà người dùng có thể chưa nghĩ tới. Sau khi entity được xác định, Entity Modeling Tool định nghĩa cấu trúc logic của từng loại entity, bao gồm các feature quan trọng, các rule scoring, extractor và recheck logic, tạo thành một “luật chơi” cho hệ thống thẩm định. Attribute Discovery Tool phân tích các cặp vật tư gần giống để xác định những điểm khác biệt quan trọng, từ đó xác định attribute bắt buộc và attribute hỗ trợ nhằm đảm bảo phân biệt chính xác các vật tư. Feature Extraction Engine chuyển đổi text thô thành dữ liệu có cấu trúc theo schema đã được định nghĩa, chuẩn bị cho bước Matching Tool, nơi các thuật toán hybrid kết hợp giữa vector similarity và rule-based scoring thực hiện việc so sánh, đánh giá và xếp hạng các cặp vật tư. Hệ thống được thiết kế để AI hỗ trợ khám phá entity và gợi ý attribute, nhưng toàn bộ logic chính và scoring được kiểm soát bằng rule nhằm đảm bảo độ chính xác và khả năng kiểm soát, đồng thời hỗ trợ feedback loop để hệ thống học từ các lần xác nhận của người dùng, cải thiện độ chuẩn xác theo thời gian. Hệ thống còn được cấu trúc để mở rộng dễ dàng, cho phép thêm entity mới, attribute mới và logic mới mà không ảnh hưởng đến các module cũ, hướng đến một giải pháp domain-aware Intelligent Matching System, nơi kiến thức về từng loại vật tư được tách riêng, feature extraction và scoring được thực thi theo đúng entity, đảm bảo AI không bị nhiễu và hệ thống luôn vận hành ổn định và chính xác.
+
+├── Code/
+│   ├── 01_data_profiling_cleaning.ipynb   # Làm sạch & Thống kê pattern
+│   ├── 02_entity_discovery.ipynb          # AI gợi ý nhóm vật tư (Clustering)
+│   ├── 03_entity_modeling_tool.ipynb      # Giao diện để bạn định nghĩa "Luật chơi"
+│   ├── 04_feature_extraction_engine.ipynb # Tách thuộc tính (Model, thông số)
+│   └── 05_matching_feedback_tool.ipynb    # So khớp Hybrid & Lưu Feedback
+├── Data/
+│   ├── Raw/                               # File gốc (Excel/CSV) từ kho & danh sách mới
+│   ├── Processed/                         # Dữ liệu trung gian sau khi làm sạch
+│   └── Knowledge_Base/                    # NƠI QUAN TRỌNG NHẤT
+│       ├── schemas.json                   # Định nghĩa cấu trúc từng loại vật tư
+│       ├── matching_rules.json            # Các trọng số (weights) và công thức scoring
+│       └── feedback_history.db            # Lưu các cặp bạn đã confirm (Dữ liệu vàng)
+└── Results/
+    ├── Reports/                           # File kết quả thẩm định cuối cùng
+    └── Logs/                              # Nhật ký chạy để kiểm tra lỗi
