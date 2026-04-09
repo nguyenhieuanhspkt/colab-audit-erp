@@ -12,3 +12,7 @@ venv/
 # Dữ liệu nặng (Nếu Hiếu không muốn đưa file Excel 20k dòng lên công khai)
 *.xlsx
 *.csv
+
+desktop.ini
+~$*.docx
+.git/refs/**/desktop.ini
